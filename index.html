@@ -4,34 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резюме — Бацик Сергій Петрович</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
 <body>
     <header>
-        <h1>Бацик Сергій Петрович</h1>
-        <p>Студент спеціальності «Кібербезпека», м. Львів</p>
-        <p>Цікавлюся інформаційною безпекою, вебтехнологіями та програмуванням. Прагну розвиватися в ІТ-сфері та отримувати практичний досвід у розробці.</p>
-        <nav>
-            <ul>
-                <li><a href="#education">Освіта</a></li>
-                <li><a href="#experience">Досвід</a></li>
-                <li><a href="#skills">Навички</a></li>
-                <li><a href="#contacts">Контакти</a></li>
-            </ul>
-        </nav>
+        <div class="container">
+            <div class="header-top">
+                <div>
+                    <h1>Бацик Сергій Петрович</h1>
+                    <p class="subtitle">Студент спеціальності «Кібербезпека», м. Львів</p>
+                </div>
+                <button type="button" id="theme-toggle" class="theme-btn">Нічна тема</button>
+            </div>
+            <p class="bio">Цікавлюся інформаційною безпекою, вебтехнологіями та програмуванням. Прагну розвиватися в ІТ-сфері та отримувати практичний досвід у розробці.</p>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="#education">Освіта</a></li>
+                    <li><a href="#experience">Досвід</a></li>
+                    <li><a href="#skills">Навички</a></li>
+                    <li><a href="#reviews">Відгуки</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section id="education">
+    <main class="container">
+        <section id="education" class="card">
             <h2>Освіта</h2>
             <h3>Національний університет «Львівська політехніка»</h3>
-            <p>Спеціальність: Кібербезпека (2025 – дотепер)</p>
+            <p class="meta">Спеціальність: Кібербезпека (2025 – дотепер)</p>
         </section>
 
-        <section id="experience">
+        <section id="experience" class="card">
             <h2>Досвід</h2>
             <h3>Навчальна та самостійна практика</h3>
-            <p>2025 – 2026</p>
-            <ul>
+            <p class="meta">2025 – 2026</p>
+            <ul class="experience-list">
                 <li>Написання скриптів та програм на Python (обробка даних, робота з файлами, ООП).</li>
                 <li>Розробка консольних і базових десктопних застосунків на C#.</li>
                 <li>Робота з базами даних у MySQL (створення таблиць, додавання, зміна та пошук записів).</li>
@@ -39,25 +53,69 @@
             </ul>
         </section>
 
-        <section id="skills">
+        <section id="skills" class="card">
             <h2>Навички</h2>
-            <ul>
+            <ul class="skills-list">
                 <li>Мови програмування: Python, C#</li>
                 <li>Бази даних: MySQL</li>
                 <li>Git, GitHub</li>
                 <li>Англійська мова — рівень B1</li>
             </ul>
         </section>
+
+        <section id="reviews" class="card full-width">
+            <h2>Відгуки роботодавців</h2>
+            <div id="comments-container" class="comments-list">
+                <p class="meta">Завантаження відгуків...</p>
+            </div>
+        </section>
     </main>
 
     <footer id="contacts">
-        <h2>Контакти</h2>
-        <ul>
-            <li>Місто: Львів</li>
-            <li>Email: <a href="mailto:serhii.batsyk@gmail.com">serhii.batsyk@gmail.com</a></li>
-            <li>GitHub: <a href="https://github.com/Batssyk" target="_blank" rel="noopener noreferrer">github.com/Batssyk</a></li>
-        </ul>
-        <p>&copy; 2026 Бацик Сергій Петрович</p>
+        <div class="container">
+            <h2>Контакти</h2>
+            <ul class="contacts-list">
+                <li>Місто: Львів</li>
+                <li>Email: <a href="mailto:serhii.batsyk@gmail.com">serhii.batsyk@gmail.com</a></li>
+                <li>GitHub: <a href="https://github.com/Batssyk" target="_blank" rel="noopener noreferrer">github.com/Batssyk</a></li>
+            </ul>
+
+            <div class="system-info">
+                <h3>Інформація про браузер та ОС</h3>
+                <ul id="system-info-list" class="system-info-list"></ul>
+            </div>
+
+            <p class="copyright" style="font-style: italic; color: #94a3b8;">&copy; 2026 Бацик Сергій Петрович</p>
+        </div>
     </footer>
+
+    <div id="feedback-modal" class="modal-overlay" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title">Зворотний зв’язок</h2>
+                <button type="button" id="close-modal" class="modal-close" aria-label="Закрити">&times;</button>
+            </div>
+            <form action="https://formspree.io/f/xpprjpyv" method="POST" class="feedback-form">
+                <label for="fb-name">Ім’я</label>
+                <input id="fb-name" type="text" name="name" placeholder="Введіть ваше ім’я" required>
+
+                <label for="fb-email">Email</label>
+                <input id="fb-email" type="email" name="email" placeholder="example@gmail.com" required>
+
+                <label for="fb-phone">Номер телефону</label>
+                <input id="fb-phone" type="tel" name="phone" placeholder="+380 XX XXX XX XX" required>
+
+                <label for="fb-message">Повідомлення</label>
+                <textarea id="fb-message" name="message" rows="4" placeholder="Напишіть ваше повідомлення" required></textarea>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Надіслати</button>
+                    <button type="button" id="cancel-modal" class="btn-secondary">Закрити</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
